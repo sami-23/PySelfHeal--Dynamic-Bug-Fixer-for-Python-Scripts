@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <title>PySelfHeal Dashboard</title>
+    <link rel="stylesheet" href="https://unpkg.com/mini.css/dist/mini-default.min.css">
+    <style>
+        .bug, .fix { white-space: pre-wrap; background: #fafafa; margin-bottom: 1em; padding: 0.5em 1em; border-radius: 6px;}
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🐍 PySelfHeal Dashboard</h1>
+        <nav>
+            <a href="#">Bugs</a>
+            <a href="#fixes">Auto-Fixes</a>
+            <a href="#stats">Stats</a>
+        </nav>
+    </header>
+    <main>
+        <section id="bugs">
+            <h2>Recent Bugs</h2>
+            {% for bug in entries %}
+            <div class="bug">{{ bug }}</div>
+            {% endfor %}
+        </section>
+        <section id="fixes">
+            <h2>Recent Auto-Fixes</h2>
+            {% for fix in fixes %}
+            <div class="fix">{{ fix }}</div>
+            {% endfor %}
+        </section>
+        <section id="stats">
+            <h2>Statistics</h2>
+            <ul>
+                <li><strong>Total Bugs:</strong> {{ stats['bugs'] }}</li>
+                <li><strong>Auto-Fixes:</strong> {{ stats['auto_fixes'] }}</li>
+                <li><strong>Bugs by type:</strong>
+                    <ul>
+                    {% for k,v in stats['bug_types'].items() %}
+                        <li>{{ k }}: {{ v }}</li>
+                    {% endfor %}
+                    </ul>
+                </li>
+            </ul>
+        </section>
+    </main>
+</body>
+</html>
